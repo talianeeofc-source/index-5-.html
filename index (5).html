@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7e9f2">
+<title>Meu Cantinho • Agenda</title>
+<style>
+:root{--bg:#fff8fc;--card:#fff;--ink:#493b49;--muted:#927f91;--pink:#e9a9cb;--pink2:#f8e1ef;--lilac:#e9e3fb;--line:#f0e5ed;--green:#dff1e7;--shadow:0 8px 24px #7d526014}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff7fb,#f8f5ff);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);padding:18px 13px 35px}
+.app{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 18px}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.top h1{font-size:27px;margin:2px 0;font-weight:800}.date-pill{background:var(--pink2);padding:9px 12px;border-radius:18px;font-size:12px;color:#885b79}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 13px}.tab{border:0;background:#fff;color:var(--muted);padding:10px 14px;border-radius:16px;white-space:nowrap;font-weight:650;box-shadow:var(--shadow)}.tab.active{background:#eec3dc;color:#67435c}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid #f3e8ef;border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.monthbar strong{font-size:17px}.iconbtn{border:0;background:var(--pink2);color:#76516b;border-radius:12px;padding:8px 12px;font-size:17px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.week span{font-size:11px;color:var(--muted);padding:5px 0}.day{border:0;background:#fff8fc;border-radius:12px;min-height:42px;color:var(--ink);position:relative}.day.mutedday{opacity:.3}.day.today{outline:2px solid var(--pink)}.day.selected{background:#eec3dc;font-weight:800}.day.has:after{content:"";width:5px;height:5px;background:#b57ba0;border-radius:50%;position:absolute;bottom:4px;left:calc(50% - 2px)}
+input,textarea,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fffafd;border-radius:13px;padding:11px;width:100%;outline:none}textarea{resize:vertical;min-height:90px}input:focus,textarea:focus{border-color:#d99bc0}.formrow{display:flex;gap:8px;margin-top:9px}.formrow>*{min-width:0}.btn{border:0;border-radius:13px;padding:11px 15px;background:#e9bad5;color:#603f55;font-weight:750;white-space:nowrap}.btn.secondary{background:var(--lilac);color:#625681}.item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item span{flex:1;overflow-wrap:anywhere}.item.done span{text-decoration:line-through;color:#aa9daa}.delete{border:0;background:transparent;color:#b58ba6;font-size:18px;padding:4px 8px}.moods{display:flex;justify-content:space-between;gap:5px}.mood{border:2px solid transparent;background:#fff7fb;border-radius:15px;padding:9px 5px;flex:1;font-size:24px}.mood small{display:block;font-size:10px;color:var(--muted)}.mood.chosen{border-color:var(--pink);background:#fff0f8}.note{background:#fff9dc;border-radius:15px;padding:12px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}.note:nth-child(even){background:#f1edff}.gamegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{aspect-ratio:1;border:0;border-radius:15px;background:#eee8fa;font-size:27px;color:#6d5d80}.tile.open,.tile.matched{background:#fff0f7}.tile.matched{opacity:.55}.footer{text-align:center;color:#a18fa0;font-size:11px;padding:8px}
+@media(min-width:600px){body{padding:28px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:13px}.layout .card{margin:0}.top h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="eyebrow">seu espaço, suas regras ✿</div><h1>Meu Cantinho</h1></div><div class="date-pill" id="todayLabel"></div></header>
+<nav class="tabs">
+<button class="tab active" data-tab="agenda">🗓️ Agenda</button><button class="tab" data-tab="notas">📝 Notas</button><button class="tab" data-tab="humor">🌈 Meu dia</button><button class="tab" data-tab="jogo">🎮 Joguinho</button>
+</nav>
+<section class="panel active" id="agenda">
+<div class="layout">
+<div class="card">
+<div class="monthbar"><button class="iconbtn" id="prev">‹</button><strong id="monthName"></strong><button class="iconbtn" id="next">›</button></div>
+<div class="week"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div><div class="days" id="calendar"></div>
+<p class="muted" id="selectedLabel" style="margin:12px 0 0"></p>
+</div>
+<div class="card">
+<h2>✨ Compromissos</h2>
+<div class="formrow"><input id="taskInput" placeholder="O que você precisa fazer?"><button class="btn" id="addTask">Adicionar</button></div>
+<div id="tasks" style="margin-top:10px"></div>
+</div>
+</div>
+</section>
+<section class="panel" id="notas">
+<div class="card"><h2>📝 Meu bloco de notas</h2><p class="muted">Ideias, lembretes, listas e pensamentos — tudo no seu cantinho.</p>
+<input id="noteTitle" placeholder="Título da nota"><div style="height:8px"></div><textarea id="noteText" placeholder="Escreva aqui..."></textarea><div class="formrow"><button class="btn" id="saveNote">Guardar nota</button></div><div id="notesList"></div>
+</div>
+</section>
+<section class="panel" id="humor">
+<div class="card"><h2>🌈 Como está sendo seu dia?</h2><p class="muted">Escolha o emoji que combina com seu momento.</p><div class="moods" id="moods">
+<button class="mood" data-mood="😄"><span>😄</span><small>Ótimo</small></button><button class="mood" data-mood="🙂"><span>🙂</span><small>Bem</small></button><button class="mood" data-mood="😐"><span>😐</span><small>Normal</small></button><button class="mood" data-mood="😴"><span>😴</span><small>Cansado</small></button><button class="mood" data-mood="😟"><span>😟</span><small>Difícil</small></button>
+</div><p class="muted" id="moodMessage" style="margin-top:14px">Seu registro fica salvo neste aparelho.</p></div>
+<div class="card"><h2>💭 Um espacinho para hoje</h2><textarea id="dayThought" placeholder="O que aconteceu de bom? O que você quer lembrar?"></textarea><button class="btn" id="saveThought" style="margin-top:9px">Salvar meu registro</button></div>
+</section>
+<section class="panel" id="jogo">
+<div class="card"><h2>🎮 Jogo da memória</h2><p class="muted">Encontre os pares! Toque em duas cartas para virar.</p><div class="formrow" style="justify-content:space-between;align-items:center"><span id="moves" class="muted">Jogadas: 0</span><button class="btn secondary" id="restart">Recomeçar</button></div><div class="gamegrid" id="game" style="margin-top:13px"></div><p id="gameMessage" class="muted" style="text-align:center;margin-bottom:0"></p></div>
+</section>
+<div class="footer">Feito com carinho para organizar seus dias ✿</div>
+</div>
+<script>
+const $=id=>document.getElementById(id), key='meuCantinho_v1';
+let data={tasks:{},notes:[],moods:{},thoughts:{}};
+try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let selected=iso(new Date()), view=new Date(); view.setDate(1);
+$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function renderCalendar(){ $('monthName').textContent=view.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});let first=new Date(view.getFullYear(),view.getMonth(),1),start=new Date(first);start.setDate(1-first.getDay());let html='';for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let k=iso(d),cls=['day'];if(d.getMonth()!==view.getMonth())cls.push('mutedday');if(k===iso(new Date()))cls.push('today');if(k===selected)cls.push('selected');if((data.tasks[k]||[]).length)cls.push('has');html+=`<button class="${cls.join(' ')}" data-date="${k}">${d.getDate()}</button>`} $('calendar').innerHTML=html;document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar();renderTasks()});$('selectedLabel').textContent='Selecionado: '+new Date(selected+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('next').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};
+function renderTasks(){let arr=data.tasks[selected]||[];$('tasks').innerHTML=arr.length?'':'<p class="muted">Nada por aqui ainda. Que tal adicionar algo?</p>';arr.forEach((t,i)=>{let div=document.createElement('div');div.className='item'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.style.width='18px';cb.onchange=()=>{t.done=cb.checked;save();renderTasks()};let sp=document.createElement('span');sp.textContent=t.text;let del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{arr.splice(i,1);save();renderCalendar();renderTasks()};div.append(cb,sp,del);$('tasks').append(div)})}
+$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(!v)return;(data.tasks[selected]??=[]).push({text:v,done:false});$('taskInput').value='';save();renderCalendar();renderTasks()};$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+function renderNotes(){$('notesList').innerHTML='';data.notes.forEach((n,i)=>{let d=document.createElement('div');d.className='note';let b=document.createElement('b');b.textContent=n.title||'Sem título';let p=document.createElement('div');p.textContent=n.text;let del=document.createElement('button');del.className='delete';del.textContent='Excluir nota';del.onclick=()=>{data.notes.splice(i,1);save();renderNotes()};d.append(b,p,del);$('notesList').append(d)})}
+$('saveNote').onclick=()=>{let text=$('noteText').value.trim(),title=$('noteTitle').value.trim();if(!text&&!title)return;data.notes.unshift({title,text});save();$('noteTitle').value='';$('noteText').value='';renderNotes()};
+function renderMood(){document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('chosen',data.moods[selected]===b.dataset.mood));$('dayThought').value=data.thoughts[selected]||''}
+document.querySelectorAll('.mood').forEach(b=>b.onclick=()=>{data.moods[selected]=b.dataset.mood;save();renderMood();$('moodMessage').textContent='Humor de hoje registrado: '+b.dataset.mood+' • '+selected});
+$('saveThought').onclick=()=>{data.thoughts[selected]=$('dayThought').value;save();$('moodMessage').textContent='Seu registro de '+selected+' foi salvo ✨'};
+let symbols=['🌸','⭐','🍓','🐱','🌙','🎀','🦋','🍄'],deck=[],opened=[],matched=0,moves=0,lock=false;
+function startGame(){deck=[...symbols,...symbols].sort(()=>Math.random()-.5);opened=[];matched=0;moves=0;lock=false;$('moves').textContent='Jogadas: 0';$('gameMessage').textContent='';$('game').innerHTML='';deck.forEach((s,i)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.onclick=()=>flip(b,s);$('game').append(b)})}
+function flip(b,s){if(lock||b.classList.contains('open')||b.classList.contains('matched'))return;b.classList.add('open');b.textContent=s;opened.push({b,s});if(opened.length===2){moves++;$('moves').textContent='Jogadas: '+moves;if(opened[0].s===opened[1].s){opened.forEach(x=>x.b.classList.add('matched'));matched+=2;opened=[];if(matched===deck.length)$('gameMessage').textContent='Você encontrou todos os pares! 🎉'}else{lock=true;setTimeout(()=>{opened.forEach(x=>{x.b.classList.remove('open');x.b.textContent='?'});opened=[];lock=false},750)}}}
+$('restart').onclick=startGame;
+renderCalendar();renderTasks();renderNotes();renderMood();startGame();
+</script>
+</body></html>
